@@ -410,19 +410,29 @@ else body=renderList(items);
 return '<div class="subsection"><div class="subsection-title">'+escHtml(sub.title)+'<span class="sub-count">('+count+')</span></div>'+body+'</div>';
 }
 
+function resolveUrl(u){
+if(/^https?:\/\//.test(u)||u.charAt(0)==='/')return u;
+var pp=location.pathname;
+var base=pp.indexOf('/static/')>-1?pp.slice(0,pp.indexOf('/static/')):pp.replace(/dashboard\.html$/,'').replace(/\/$/,'');
+return base+'/'+u;
+}
+// convert [text](url) markdown to <a> tags; supports absolute, root-relative and relative URLs (static/...)
+function mdLinks(v){
+return v.replace(/\[([^\]]+)\]\(((?:https?:\/\/|\/)[^\s<>")]+|[A-Za-z0-9_\-\.]+\/[^\s<>")]+)\)/g,function(m,txt,url){
+var u=resolveUrl(url);
+if(/\.pdf$/i.test(url)){
+return '<a href="'+u+'" target="_blank" rel="noopener" style="color:#667eea">'+txt+'</a> <a href="'+u+'" download style="color:#fa709a;font-size:12px" title="下载PDF">⬇下载</a>';
+}
+return '<a href="'+u+'" target="_blank" rel="noopener" style="color:#667eea">'+txt+'</a>';
+});
+}
+
 function renderTable(cols,rows){
 if(!rows.length)return '<div style="color:#b2bec3;font-size:13px">暂无数据</div>';
 const thead='<tr>'+cols.map(c=>'<th>'+escHtml(c)+'</th>').join('')+'</tr>';
 const tbody=rows.map((row,i)=>'<tr>'+row.map((cell,j)=>{
 let v=escHtml(String(cell));
-// Step 1: convert [text](url) markdown to <a> tags (supports both absolute and relative URLs)
-v=v.replace(/\[([^\]]+)\]\(((?:https?:\/\/|\/)[^\s<>")]+)\)/g,function(m,txt,url){
-var isPdf=url.toLowerCase().endsWith('.pdf');
-if(isPdf){
-return '<a href="'+url+'" target="_blank" rel="noopener" style="color:#667eea">'+txt+'</a> <a href="'+url+'" download style="color:#fa709a;font-size:12px" title="下载PDF">⬇下载</a>';
-}
-return '<a href="'+url+'" target="_blank" rel="noopener" style="color:#667eea">'+txt+'</a>';
-});
+v=mdLinks(v);
 // Step 2: auto-link bare URLs only if not already inside <a> tags
 if(!v.includes('<a')){
 v=v.replace(/(https?:\/\/[^\s<>")]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');
@@ -441,13 +451,13 @@ function renderTimeline(items){
 return '<div class="timeline">'+items.map(it=>{
 let unitHtml=it.unit?'<div class="tl-unit">🏛 '+escHtml(it.unit)+'</div>':'';
 let linkHtml=it.link?' <a href="'+escHtml(it.link)+'" target="_blank" rel="noopener" class="tl-link" title="查看新闻报道">🔗</a>':'';
-return '<div class="tl-item"><div class="tl-label">'+escHtml(it.label)+'</div><div class="tl-value">'+escHtml(it.value)+linkHtml+'</div>'+unitHtml+'</div>';
+return '<div class="tl-item"><div class="tl-label">'+escHtml(it.label)+'</div><div class="tl-value">'+mdLinks(escHtml(it.value))+linkHtml+'</div>'+unitHtml+'</div>';
 }).join('')+'</div>';
 }
 
 function renderList(items){
 return '<div class="profile-list">'+items.map(it=>{
-let v=escHtml(it.value);v=v.replace(/(https?:\/\/[^\s<>"]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');
+let v=mdLinks(escHtml(it.value));v=v.replace(/(https?:\/\/[^\s<>"]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');
 let lh=it.link?' <a href="'+escHtml(it.link)+'" target="_blank" rel="noopener" class="item-link" title="查看新闻报道">🔗</a>':'';
 return '<div class="pl-item"><span class="pl-label">'+escHtml(it.label)+'</span><span class="pl-value">'+v+lh+'</span></div>';
 }).join('')+'</div>';
@@ -455,7 +465,7 @@ return '<div class="pl-item"><span class="pl-label">'+escHtml(it.label)+'</span>
 function renderTags(items){return '<div class="tag-cloud">'+items.map(it=>'<span class="tag-item">'+escHtml(it.value)+'</span>').join('')+'</div>';}
 function renderCards(items){return '<div class="card-grid">' + items.map(it=>{
 let lh=it.link?' <a href="'+escHtml(it.link)+'" target="_blank" rel="noopener" class="item-link" title="查看新闻报道">🔗</a>':'';
-return '<div class="c-item"><div class="c-item-label">'+escHtml(it.label)+'</div><div class="c-item-value">'+escHtml(it.value)+lh+'</div></div>';
+return '<div class="c-item"><div class="c-item-label">'+escHtml(it.label)+'</div><div class="c-item-value">'+mdLinks(escHtml(it.value))+lh+'</div></div>';
 }).join('') + '</div>';}
 
 function toggleBlk(idx){const card=document.getElementById('blk-'+idx),arr=document.getElementById('arr-'+idx);if(!card)return;card.classList.toggle('collapsed');if(arr)arr.textContent=card.classList.contains('collapsed')?'▶':'▼';}
