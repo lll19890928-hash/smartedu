@@ -18,6 +18,42 @@
   },
   "results": [
     {
+      "id": "rel-evt-future-institute2026",
+      "date": "2026-12-05",
+      "title": "华东师范大学未来教育设计研究院正式揭牌成立",
+      "title_full": "2026年12月5日，华东师范大学教育学部教育智能测评研究院、未来教育设计研究院、科技教育研究院正式揭牌成立，“智能教育新视界论坛”同期在普陀校区思群堂举行。",
+      "summary": "华东师范大学依托教育学部组建三大研究院，聚焦智能化教育测评、未来教育设计、AI赋能科技教育与科学实验测评。未来教育设计研究院的正式成立，与用户此前确认的“2026年12月起教育信息技术学系归并至未来教育设计研究院”机构调整一致。官方报道未提及鲁力立姓名，本条作为关联机构背景记录。",
+      "category": "机构变更",
+      "sources": [
+        {
+          "name": "华东师范大学官网",
+          "url": "https://www.ecnu.edu.cn/info/1094/73955.htm",
+          "date": "2026-12-07"
+        }
+      ],
+      "source_count": 1,
+      "type": "event_cluster",
+      "importance": "high"
+    },
+    {
+      "id": "rel-evt-base-tcm-health2026",
+      "date": "2026-12-03",
+      "title": "上海中医药大学专家团队走进智慧教育产教基地开展中医公益义诊",
+      "title_full": "2026年12月3日，由上海多媒体谷主办、华东师范大学智慧教育产教基地承办、民盟上海中医药大学委员会龙华医院总支部协办的“杏林冬暖”中医公益健康活动在广中西路777弄128号1楼党群服务站举行。",
+      "summary": "龙华医院宋瑜、单玮、徐蔚杰、王国栋、徐佳五位专家为园区白领和周边居民提供免费中医健康咨询，并开展八段锦教学。活动体现智慧教育产教基地服务园区、拓展健康科普场景的公益职能。",
+      "category": "公益活动",
+      "sources": [
+        {
+          "name": "ECNU·智慧教育（微信公众号）",
+          "url": "https://mp.weixin.qq.com/s?__biz=MzYzOTk5OTA3OQ==&mid=2247484101&idx=1&sn=3fa756b8b7cb447259ab704080be594c&chksm=f1b267c3d19be1108624f3c3ad010cf9fc9277fe779da7fe262e9a12c994773d0f50ca1ce12c#rd",
+          "date": "2026-12-04"
+        }
+      ],
+      "source_count": 1,
+      "type": "event_cluster",
+      "importance": "medium"
+    },
+    {
       "id": "rel-evt-yancheng-oct2026",
       "date": "2026-10-10",
       "title": "盐城市\"五级梯队\"培养工程·教育家型教师培养工程（第二期）研修活动邀请鲁力立做专题讲座",
@@ -677,8 +713,8 @@
       "importance": "medium"
     }
   ],
-  "total": 19,
-  "searched_at": "2026-10-12 09:25:01",
-  "events_total": 17,
-  "source_links_total": 31
+  "total": 21,
+  "searched_at": "2026-12-07 16:07:41",
+  "events_total": 19,
+  "source_links_total": 33
 }

@@ -17,6 +17,31 @@
   },
   "results": [
     {
+      "id": "evt-base-tcm-health2026",
+      "date": "2026-12-03",
+      "title": "智慧教育产教基地承办“杏林冬暖”中医公益健康活动",
+      "title_full": "2026年12月3日，由上海多媒体谷主办、华东师范大学智慧教育产教基地承办、民盟上海中医药大学委员会龙华医院总支部协办的“杏林冬暖”中医公益健康活动在广中西路777弄128号1楼党群服务站举行。",
+      "summary": "来自上海中医药大学附属龙华医院的宋瑜、单玮、徐蔚杰、王国栋、徐佳五位专家现场坐诊，为园区白领和周边居民提供免费中医健康咨询，内容涵盖皮肤健康、甲状腺与乳腺健康、肺部结节与术后康复、骨关节健康及慢病调养等；活动同时设置八段锦功法教学区。这是智慧教育产教基地服务园区、拓展健康科普场景的公益活动。",
+      "category": "公益活动",
+      "sources": [
+        {
+          "name": "ECNU·智慧教育（微信公众号）",
+          "url": "https://mp.weixin.qq.com/s?__biz=MzYzOTk5OTA3OQ==&mid=2247484101&idx=1&sn=3fa756b8b7cb447259ab704080be594c&chksm=f1b267c3d19be1108624f3c3ad010cf9fc9277fe779da7fe262e9a12c994773d0f50ca1ce12c#rd",
+          "date": "2026-12-04"
+        }
+      ],
+      "source_count": 1,
+      "type": "event_cluster",
+      "importance": "medium",
+      "keywords": [
+        "智慧教育产教基地",
+        "杏林冬暖",
+        "中医义诊",
+        "公益健康",
+        "上海多媒体谷"
+      ]
+    },
+    {
       "id": "evt-base-jingan-signing-sep2026",
       "date": "2026-09-24",
       "title": "静安区数据局与华东师大科技处战略合作签约，智慧教育产教基地作为'数智赋能产业集聚平台'亮相",
@@ -580,10 +605,10 @@
       "importance": "medium"
     }
   ],
-  "total": 21,
-  "searched_at": "2026-09-09 10:50:00",
-  "events_total": 21,
-  "source_links_total": 43,
+  "total": 22,
+  "searched_at": "2026-12-07 16:07:41",
+  "events_total": 22,
+  "source_links_total": 44,
   "stats": {
     "total": 13
   }
