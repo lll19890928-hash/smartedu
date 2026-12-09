@@ -28,6 +28,11 @@
             {
               "label": "政治面貌",
               "value": "中共党员"
+            },
+            {
+              "label": "ORCID",
+              "value": "0009-0005-5082-6104",
+              "link": "https://orcid.org/0009-0005-5082-6104"
             }
           ]
         },
@@ -1649,7 +1654,7 @@
   "stats": {
     "total_blocks": 5,
     "total_subsections": 22,
-    "total_items": 103,
+    "total_items": 104,
     "total_table_rows": 37
   }
 }
